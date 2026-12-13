@@ -1,20 +1,9 @@
 class Solution {
     public String replaceDigits(String s) {
-        int n = s.length();
-        String an = "";
-        for(int i=0;i<n;i+=1){
-            if(i%2==0){
-                an+=s.charAt(i);
-            }
-            else{
-                char newch = shift(s.charAt(i-1),s.charAt(i));
-                an+=newch;
-            }
+        char[] a = s.toCharArray();
+        for(int i = 1;i<a.length;i+=2){
+            a[i]=(char)(a[i-1]+(a[i]-'0'));
         }
-        return an;
-    }
-    public char shift(char c,char d){
-        char ans = (char)(c+(d-'0'));
-        return ans;
+        return new String(a);
     }
 }
